@@ -21,7 +21,7 @@ func attack(charName, charClass string) string {
 }
 
 // обратите внимание на "if else" и на "else"
-func defense(charName, charClass string) string {
+func defence(charName, charClass string) string {
 	switch charClass {
 	case "warrior":
 		return fmt.Sprintf("%s блокировал %d урона.", charName, 10+randint(5, 10))
@@ -71,20 +71,22 @@ func startTraining(charName, charClass string) string {
 		fmt.Print("Введи команду: ")
 		fmt.Scanf("%s\n", &cmd)
 
-		switch cmd {
-		case "attack":
+		switch {
+		case cmd == "attack":
 			fmt.Println(attack(charName, charClass))
-		case "defence":
-			fmt.Println(defense(charName, charClass))
-		case "special":
+		case cmd == "defence":
+			fmt.Println(defence(charName, charClass))
+		case cmd == "special":
 			fmt.Println(special(charName, charClass))
+		default:
+			fmt.Println("неизвестная команда")
 		}
 	}
 	return "тренировка окончена"
 }
 
 // обратите внимание на имя функции и имена переменных
-func chooseCharClass() string {
+func choiceCharClass() string {
 	var approveChoice string
 	var charClass string
 
@@ -121,7 +123,7 @@ func main() {
 	fmt.Println("Ты можешь выбрать один из трёх путей силы:")
 	fmt.Println("Воитель, Маг, Лекарь")
 
-	charClass := chooseCharClass()
+	charClass := choiceCharClass()
 
 	fmt.Println(startTraining(charName, charClass))
 }
