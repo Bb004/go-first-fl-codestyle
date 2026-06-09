@@ -9,7 +9,6 @@ import (
 func attack(charName, charClass string) string {
 	switch charClass {
 	case "warrior":
-
 		return fmt.Sprintf("%s нанес урон противнику равный %d.", charName, 5+randint(3, 5))
 	case "mage":
 		return fmt.Sprintf("%s нанес урон противнику равный %d.", charName, 5+randint(5, 10))
@@ -26,7 +25,6 @@ func defence(charName, charClass string) string {
 	case "warrior":
 		return fmt.Sprintf("%s блокировал %d урона.", charName, 10+randint(5, 10))
 	case "mage":
-
 		return fmt.Sprintf("%s блокировал %d урона.", charName, 10+randint(-2, 2))
 	case "healer":
 		return fmt.Sprintf("%s блокировал %d урона.", charName, 10+randint(2, 5))
@@ -69,21 +67,22 @@ func startTraining(charName, charClass string) string {
 	var cmd string
 	for cmd != "skip" {
 		fmt.Print("Введи команду: ")
-		fmt.Scanf("%s\n", &cmd)
+		_, _ = fmt.Scanf("%s\n", &cmd)
 
-		switch {
-		case cmd == "attack":
-			fmt.Println(attack(charName, charClass))
-		case cmd == "defence":
-			fmt.Println(defence(charName, charClass))
-		case cmd == "special":
-			fmt.Println(special(charName, charClass))
-		default:
-			fmt.Println("неизвестная команда")
-		}
+		switch cmd {
+case "attack":
+    fmt.Println(attack(charName, charClass))
+case "defence":
+    fmt.Println(defence(charName, charClass))
+case "special":
+    fmt.Println(special(charName, charClass))
+default:
+    fmt.Println("неизвестная команда")
+}
 	}
 	return "тренировка окончена"
 }
+
 
 // обратите внимание на имя функции и имена переменных
 func choiceCharClass() string {
@@ -92,7 +91,7 @@ func choiceCharClass() string {
 
 	for approveChoice != "y" {
 		fmt.Print("Введи название персонажа, за которого хочешь играть: Воитель — warrior, Маг — mage, Лекарь — healer: ")
-		fmt.Scanf("%s\n", &charClass)
+		_, _ = fmt.Scanf("%s\n", &charClass)
 		switch charClass {
 		case "warrior":
 			fmt.Println("Воитель — дерзкий воин ближнего боя. Сильный, выносливый и отважный.")
@@ -102,7 +101,7 @@ func choiceCharClass() string {
 			fmt.Println("Лекарь — могущественный заклинатель. Черпает силы из природы, веры и духов.")
 
 			fmt.Print("Нажми (Y), чтобы подтвердить выбор, или любую другую кнопку, чтобы выбрать другого персонажа: ")
-			fmt.Scanf("%s\n", &approveChoice)
+			_, _ = fmt.Scanf("%s\n", &approveChoice)
 			approveChoice = strings.ToLower(approveChoice)
 		}
 	}
@@ -116,7 +115,7 @@ func main() {
 
 	var charName string
 	fmt.Print("...назови себя: ")
-	fmt.Scanf("%s\n", &charName)
+	_, _ = fmt.Scanf("%s\n", &charName)
 
 	fmt.Printf("Здравствуй, %s\n", charName)
 	fmt.Println("Сейчас твоя выносливость — 80, атака — 5 и защита — 10.")
